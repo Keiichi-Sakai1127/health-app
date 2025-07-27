@@ -1,0 +1,84 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model user {
+  id              Int               @default(autoincrement()) @id
+  name            String
+  sex             Int
+  birthday        DateTime
+  body_records    body_record[]
+  meal_historys   meal_history[]
+  exercises       exercise[]
+  diaries         diary[]
+}
+
+model body_record {
+  user_id               Int
+  user                  user      @relation(fields: [user_id], references:[id], onUpdate: Restrict)
+  id                    Int
+  weight                Decimal
+  body_fat_percentage   Decimal
+  register_date         DateTime
+  @@unique([user_id, id])
+}
+
+model meal_history {
+  user_id         Int
+  user            user      @relation(fields: [user_id], references:[id], onUpdate: Restrict)
+  id              Int
+  category        Int
+  image_path      String
+  register_date   DateTime
+  @@unique([user_id, id])
+}
+
+model exercise {
+  user_id         Int
+  user            user      @relation(fields: [user_id], references:[id], onUpdate: Restrict)
+  id              Int
+  work            String
+  calorie         Int
+  time            Int
+  register_date   DateTime
+  @@unique([user_id, id])
+}
+
+model diary {
+  user_id         Int
+  user            user        @relation(fields: [user_id], references:[id], onUpdate: Restrict)
+  id              Int
+  content         String
+  register_date   DateTime
+  @@unique([user_id, id])
+}
+
+model column {
+  id              Int         @default(autoincrement()) @id
+  category        Int
+  image_path      String
+  content         String
+  is_uploaded     Boolean
+  register_date   DateTime
+  column_hash_tags  column_hash_tag[]
+}
+
+model column_hash_tag {
+  column_id       Int
+  column          column    @relation(fields: [column_id], references:[id], onUpdate: Restrict)
+  id              Int
+  tag             String
+  register_date   DateTime
+  @@unique([column_id, id])
+}
