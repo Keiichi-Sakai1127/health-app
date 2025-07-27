@@ -1,7 +1,8 @@
 import { PrismaClient } from "@prisma/client";
+import Decimal from "decimal.js";
 import { mockBodyRecordDatas } from "./mock/bodyRecord";
 import { mockUserDatas } from "./mock/user";
-import Decimal from "decimal.js";
+import { mockMealHistoryDatas } from "./mock/mealHistory";
 
 const prismaClient = new PrismaClient();
 
@@ -49,6 +50,30 @@ const main = async () => {
     })
   );
   await prismaClient.$transaction([...bodyRecords]);
+
+  const mealHistorys = Object.values(mockMealHistoryDatas).map((data) =>
+    prismaClient.meal_history.upsert({
+      where: {
+        user_id_id: {
+          user_id: data.userId,
+          id: data.id,
+        },
+      },
+      update: {
+        category: data.category,
+        image_path: data.imagePath,
+        register_date: data.registerDate,
+      },
+      create: {
+        user_id: data.userId,
+        id: data.id,
+        category: data.category,
+        image_path: data.imagePath,
+        register_date: data.registerDate,
+      },
+    })
+  );
+  await prismaClient.$transaction([...mealHistorys]);
 };
 
 main()
