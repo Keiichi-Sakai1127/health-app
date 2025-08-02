@@ -1,5 +1,4 @@
-// import { LoginContainer } from "@/features/login-container";
-import { LoginContainer } from "../features/login-container";
+import { LoginContainer } from "src/features/login/loginContainer";
 
 const Login = (): React.ReactElement => {
   return <LoginContainer />;

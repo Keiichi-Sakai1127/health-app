@@ -1,18 +1,18 @@
 import React from "react";
 import "./login.css";
 import { Button, Form } from "react-bootstrap";
-import Logo from "src/assets/images/logo.png";
+import logo from "src/assets/images/logo.png";
 
-export interface LoginPresentationalProps {
+export interface LoginProps {
   onClickLoginButton: () => void;
 }
 
-const LoginPresentational: React.FC<LoginPresentationalProps> = (props) => {
+const LoginPresentational: React.FC<LoginProps> = (props) => {
   return (
     <div className="login">
-      <img className="mx-auto d-block mb-3 logo" src={Logo} alt="logo" />
-      <Form>
-        <Form.Group className="mb-3" onSubmit={() => props.onClickLoginButton()}>
+      <img className="mx-auto d-block mb-3 logo" src={logo} alt="logo" />
+      <Form onSubmit={() => props.onClickLoginButton()}>
+        <Form.Group className="mb-3">
           <Form.Label>UserId</Form.Label>
           <Form.Control placeholder="UserId" />
         </Form.Group>

@@ -1,7 +1,6 @@
 import { useNavigate } from "react-router-dom";
-import LoginPresentational, { LoginPresentationalProps } from "./login-presentational";
-// import { paths } from "@/config/paths";
-import { paths } from "../config/paths";
+import { paths } from "src/config/paths";
+import LoginPresentational, { LoginProps } from "./loginPresentational";
 
 export const LoginContainer: React.FC = () => {
   const navigate = useNavigate();
@@ -13,7 +12,7 @@ export const LoginContainer: React.FC = () => {
     navigate(paths.myPage.path);
   };
 
-  const props: LoginPresentationalProps = {
+  const props: LoginProps = {
     onClickLoginButton: handleClickLoginButton,
   };
 
