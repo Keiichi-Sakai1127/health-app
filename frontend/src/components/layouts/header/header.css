@@ -1,0 +1,45 @@
+.header {
+  background-color: #414141;
+  height: 64px;
+}
+
+.header .container-fluid {
+  width: 1280px;
+  padding-left: 160px;
+  padding-right: 160px;
+}
+
+.header-button {
+  width: 160px;
+  height: 48px;
+  background-color: "transparent";
+  border: none;
+}
+
+.header-button .nav-link {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.header-menu .popover-arrow {
+  visibility: hidden;
+}
+
+.header-menu .popover-body {
+  padding: 0;
+}
+
+.heaer-menu-item {
+  width: 280px;
+  height: 72px;
+  line-height: 72px;
+  background-image: url(../../../assets/header_menu_backgroud.png);
+}
+
+.list-group-flush > .list-group-item {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 300;
+  padding: 0 0 0 32px;
+}

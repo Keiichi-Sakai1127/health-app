@@ -1,0 +1,25 @@
+.record-chart {
+  background-color: bisque;
+  width: 100%;
+}
+
+.input-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-left: 255px;
+  margin-right: 255px;
+}
+
+.meal-history {
+  width: 960px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: 160px;
+  margin-right: 160px;
+}
+
+.meal-history-image {
+  width: 234px;
+  box-sizing: border-box;
+}
